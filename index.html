@@ -26,6 +26,7 @@
   <script src="plates.js" defer></script>
   <link rel="stylesheet" href="walk.css">
   <script src="site.js" defer></script>
+  <script src="belt.js" defer></script>
   <script src="film.js" defer></script>
   <script src="route.js" defer></script>
   <script src="walk.js" defer></script>
@@ -46,6 +47,8 @@
     <symbol id="i-tune" viewBox="0 0 24 24"><path d="M3 7h6m4 0h8M3 17h10m4 0h4M13 7a2 2 0 1 1-4 0 2 2 0 1 1 4 0Zm4 10a2 2 0 1 1-4 0 2 2 0 1 1 4 0Z"/></symbol>
     <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4v16l13-8Z"/></symbol>
     <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14"/></symbol>
+    <symbol id="i-text" viewBox="0 0 24 24"><path d="M4 4h16a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1h-8l-5 4v-4H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1Z"/></symbol>
+    <symbol id="i-form" viewBox="0 0 24 24"><path d="M5 3h14v18H5zM9 8h6m-6 4h6m-6 4h3"/></symbol>
   </svg>
   <a href="#properties" class="skip">Skip to properties</a>
   <header class="mast">
@@ -59,6 +62,7 @@
     <div class="tools">
       <button class="icon-button top-search" aria-label="Search by address or MLS number" data-dialog="keyword"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-search"/></svg></button>
       <button class="icon-button saved-button" aria-label="Saved properties" data-dialog="favorites"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-heart"/></svg><span class="count" hidden></span></button>
+      <a class="ask" href="#estimate">Request a tour</a>
       <a class="call" href="tel:+14069956333" aria-label="Call Now, The Big Sky Real Estate Co. at 406-995-6333"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-phone"/></svg>Call Now</a>
       <button data-dialog="menu" class="icon-button menu-button" aria-label="Open menu"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-menu"/></svg></button>
     </div>
@@ -141,13 +145,18 @@
         </div>
       </div>
     </section>
-    <nav class="lifestyles" aria-label="Browse properties by lifestyle">
-      <a href="https://bigskyrealestate.com/lifestyle/ski-in-ski-out/">Ski-in, ski-out</a>
-      <a href="https://bigskyrealestate.com/lifestyle/golf/">Golf</a>
-      <a href="https://bigskyrealestate.com/lifestyle/turnkey-properties/">Move-in ready</a>
-      <a href="https://bigskyrealestate.com/lifestyle/riverfront/">Riverfront</a>
-      <a href="https://bigskyrealestate.com/lifestyle/lakefront/">Lakefront</a>
-      <a href="https://bigskyrealestate.com/lifestyle/log-homes/">Log homes</a>
+    <nav class="belt" aria-label="Browse properties by lifestyle">
+      <div class="belt-window">
+        <div class="belt-track">
+        <ul class="belt-set">
+          <li><a class="tile" href="https://bigskyrealestate.com/lifestyle/ski-in-ski-out/"><div class="scene" data-scene="ski"><div class="camera"><img class="original" src="media/ski.jpg" alt="" loading="lazy"></div></div><span>Ski-in, ski-out</span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-arrow"/></svg></a></li>
+          <li><a class="tile" href="https://bigskyrealestate.com/lifestyle/golf/"><div class="scene" data-scene="golf"><div class="camera"><img class="original" src="media/golf.jpg" alt="" loading="lazy"></div></div><span>Golf</span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-arrow"/></svg></a></li>
+          <li><a class="tile" href="https://bigskyrealestate.com/lifestyle/turnkey-properties/"><div class="scene" data-scene="turnkey"><div class="camera"><img class="original" src="media/turnkey.jpg" alt="" loading="lazy"></div></div><span>Move-in ready</span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-arrow"/></svg></a></li>
+          <li><a class="tile" href="https://bigskyrealestate.com/lifestyle/riverfront/"><div class="scene" data-scene="river"><div class="camera"><img class="original" src="media/river-scene-0-sm.webp" alt="" loading="lazy"></div></div><span>Riverfront</span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-arrow"/></svg></a></li>
+        </ul>
+        </div>
+      </div>
+      <button type="button" class="circle belt-pause" aria-pressed="false" aria-label="Pause the moving pictures"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-pause"/></svg></button>
     </nav>
     <section class="room block" id="properties">
       <div class="block-heading">
@@ -169,6 +178,7 @@
               <div class="property-line">Spanish Peaks<b>$13,750,000</b></div>
               <h3>117 Martingale Fork</h3><span>6 beds · 7.5 baths · 5,462 sq ft</span>
             </a>
+            <div class="card-walk" hidden><button type="button" aria-label="Scroll for walkthrough of 117 Martingale Fork"><span>Scroll for walkthrough</span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-down"/></svg></button></div>
             <button class="save" aria-label="Save 117 Martingale Fork" aria-pressed="false"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-heart"/></svg></button>
           </article>
           <article class="property" data-key="eagle">
@@ -188,7 +198,7 @@
             <button class="save" aria-label="Save 882 Settlement Trail #16A" aria-pressed="false"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-heart"/></svg></button>
           </article>
       </div>
-      <p class="credit">Listing details from The Big Sky Real Estate Co. and Big Sky Country MLS · December 23, 2026</p>
+      <p class="credit">Listing details from The Big Sky Real Estate Co. and Big Sky Country MLS · December 28, 2026</p>
     </section>
     <section class="room feature" id="inn" aria-label="Inside The Inn Residences" hidden>
       <div class="feature-stage">
@@ -215,25 +225,25 @@
       </div>
       <div class="developments">
           <a class="development" href="https://bigskyrealestate.com/development/oneonly-moonlight-basin/">
-            <div class="scene" data-scene="oneonly"><div class="camera"><img class="original" src="media/oneonly.jpg" alt="" loading="lazy"></div></div>
+            <div class="scene deep" data-scene="oneonly"><div class="camera"><img class="original" src="media/oneonly.jpg" alt="" loading="lazy"></div></div>
             <span>One&amp;Only Moonlight Basin</span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-arrow"/></svg>
           </a>
           <a class="development" href="https://bigskyrealestate.com/development/the-inn-residences-at-montage-big-sky/">
-            <div class="scene" data-scene="inn"><div class="camera"><img class="original" src="media/inn.jpg" alt="" loading="lazy"></div></div>
+            <div class="scene deep" data-scene="inn"><div class="camera"><img class="original" src="media/inn.jpg" alt="" loading="lazy"></div></div>
             <span>The Inn Residences</span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-arrow"/></svg>
           </a>
           <a class="development" href="https://bigskyrealestate.com/development/moonlight-west/">
-            <div class="scene" data-scene="west"><div class="camera"><img class="original" src="media/west.jpg" alt="" loading="lazy"></div></div>
+            <div class="scene deep" data-scene="west"><div class="camera"><img class="original" src="media/west.jpg" alt="" loading="lazy"></div></div>
             <span>Moonlight West</span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-arrow"/></svg>
           </a>
           <a class="development" href="https://bigskyrealestate.com/development/powdercrest/">
-            <div class="scene" data-scene="powdercrest"><div class="camera"><img class="original" src="media/powdercrest.jpg" alt="" loading="lazy"></div></div>
+            <div class="scene deep" data-scene="powdercrest"><div class="camera"><img class="original" src="media/powdercrest.jpg" alt="" loading="lazy"></div></div>
             <span>Powdercrest</span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-arrow"/></svg>
           </a>
       </div>
     </section>
     <section class="room office" id="brokerage">
-      <div class="office-view"><div class="scene" data-scene="brokerage"><div class="camera"><img class="original" src="media/brokerage.jpg" alt="The brokerage on Town Center Avenue" loading="lazy"></div></div></div>
+      <div class="office-view"><div class="scene deep pop" data-scene="brokerage"><div class="camera"><img class="original" src="media/brokerage.jpg" alt="The brokerage on Town Center Avenue" loading="lazy"></div></div></div>
       <div class="office-text">
         <p class="kicker">Our brokerage</p>
         <h2>Sales &amp; marketing <em>in Big Sky</em></h2>
@@ -249,15 +259,24 @@
           <p class="price">$13,750,000</p>
         </div>
         <div class="tour-picture">
-          <video class="tour-film" src="media/walk.mp4" poster="media/walk-poster.jpg" muted playsinline preload="none" controls aria-label="Walkthrough concept film of 117 Martingale Fork"></video>
+          <div class="tour-screen">
+            <video class="tour-film" src="media/walk.mp4" poster="media/walk-poster.jpg" muted playsinline preload="none" controls aria-label="Walkthrough concept film of 117 Martingale Fork"></video>
+            <button type="button" class="tour-watch" hidden><span class="tour-pill"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-play"/></svg><span class="tour-word">Watch</span></span></button>
+            <button type="button" class="tour-walk" hidden>Scroll to walk through the house<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-down"/></svg></button>
+          </div>
+          <div class="tour-keys" hidden>
+            <button type="button" class="room-key" data-room="-1"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-prev"/></svg>Back</button>
+            <span class="tour-room" aria-live="polite"></span>
+            <button type="button" class="room-key" data-room="1">Skip ahead<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-next"/></svg></button>
+          </div>
           <button class="gallery-button" data-photo="0"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-grid"/></svg> View all 52 photos</button>
+          <p class="film-note">Concept film made with AI from the listing photos. Details can differ from the home.</p>
         </div>
         <div class="tour-info">
           <ul class="stats"><li><b>6</b> Beds</li><li><b>7.5</b> Baths</li><li><b>5,462</b> Sq ft</li></ul>
           <p>Ski-in, ski-out access via the Cabin Lift, with a private ski room and sauna.</p>
           <div class="actions">
-            <a href="#open-house" class="button">Walk the open house<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-arrow"/></svg></a>
-            <a class="line-link request" href="#estimate">Request a tour<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-arrow"/></svg></a>
+            <a class="button request" href="#estimate">Request a tour<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-arrow"/></svg></a>
             <a class="line-link" href="https://bigskyrealestate.com/properties/117-martingale-fork/">Listing details<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-arrow"/></svg></a>
           </div>
           <p class="credit">MLS #416443 · Listed by Jason Carrico<br>The Big Sky Real Estate Co. · Big Sky Country MLS</p>
@@ -273,28 +292,8 @@
         <button data-photo="43"><img loading="lazy" alt="" src="media/martingale-44.jpg"><span>Suite</span></button>
       </div>
     </section>
-    <section id="open-house" class="open-house" aria-label="Open house walkthrough of 117 Martingale Fork">
-      <div class="oh-stage">
-        <div class="oh-screen">
-          <img class="oh-poster" src="media/walk-poster.jpg" alt="Front entry of 117 Martingale Fork" loading="lazy">
-          <video class="oh-film" muted playsinline preload="none" aria-label="Walkthrough concept film of 117 Martingale Fork" poster="media/walk-poster.jpg"></video>
-          <canvas class="oh-frames" hidden aria-hidden="true"></canvas>
-        </div>
-        <div class="oh-copy">
-          <p class="kicker">Open house · 117 Martingale Fork</p>
-          <h2 class="oh-room">Front entry</h2>
-          <p class="oh-help">Scroll to walk through the home</p>
-          <div class="oh-keys">
-            <button type="button" class="button oh-play" aria-pressed="false"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-play"/></svg><span>Play it for me</span></button>
-            <a class="line-link oh-skip" href="#contact">Skip ahead<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-down"/></svg></a>
-          </div>
-          <p class="oh-note">Concept film made with AI from the listing photos. Details can differ from the home. MLS #416443 · Listed by Jason Carrico, The Big Sky Real Estate Co.</p>
-        </div>
-        <div class="oh-bar" aria-hidden="true"><span></span></div>
-      </div>
-    </section>
     <section class="end" id="contact">
-      <div class="scene" data-scene="contact"><div class="camera"><img class="original" src="media/contact.jpg" alt="Homes at the foot of Lone Mountain in winter" loading="lazy"></div></div>
+      <div class="scene deep" data-scene="contact"><div class="camera"><img class="original" src="media/contact.jpg" alt="Homes at the foot of Lone Mountain in winter" loading="lazy"></div></div>
       <div class="contact-copy"><p class="kicker">The Big Sky Real Estate Co.</p><h2>Plan a visit</h2>
         <a href="tel:+14069956333" class="contact-number">406.995.6333</a>
       </div>
@@ -348,11 +347,16 @@
       <button data-dialog="menu">All links <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-menu"/></svg></button>
     </div>
     <div class="footer-row">
-      <small>Preview concept by Forever Gold AI · Gemini scenes based on brokerage photos · AI concept film from the listing photos · Original MLS gallery</small>
+      <small>Preview concept by Forever Gold AI · Gemini scenes based on brokerage photos, plus one AI-made river scene · AI concept film from the listing photos · Original MLS gallery</small>
       <a href="https://bigskyrealestate.com/#gform_6">Newsletter</a><a href="https://instagram.com/bigskyrealestateco">Instagram</a>
       <a href="https://bigskyrealestate.com/terms-of-service/">Privacy</a><small>Equal Housing Opportunity</small>
     </div>
   </footer>
+  <nav class="phone-bar" aria-label="Contact The Big Sky Real Estate Co.">
+    <a href="tel:+14069956333" aria-label="Call The Big Sky Real Estate Co. at 406-995-6333"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-phone"/></svg>Call</a>
+    <a href="sms:+14069956333" aria-label="Text The Big Sky Real Estate Co. at 406-995-6333"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-text"/></svg>Text</a>
+    <a href="#estimate" class="bar-form"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-form"/></svg>Request form</a>
+  </nav>
   <dialog id="menu" aria-labelledby="menu-title">
     <div class="dialog-head"><h2 id="menu-title">Explore Big Sky</h2><button type="button" class="circle close" aria-label="Close" data-close><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-close"/></svg></button></div>
     <div class="menu-tools"><button data-dialog="keyword">Search by address or MLS #</button><button data-dialog="favorites">Saved properties</button><a class="request" href="#estimate">Request a tour</a><a class="call" href="tel:+14069956333" aria-label="Call Now, The Big Sky Real Estate Co. at 406-995-6333"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-phone"/></svg>Call Now</a></div>
@@ -380,6 +384,35 @@
     <p>No saved properties yet. Tap the heart on a listing to save it here.</p>
     <div class="saved-list"></div>
     <a class="line-link" href="https://bigskyrealestate.com/favorites/">View your brokerage favorites<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-arrow"/></svg></a>
+  </dialog>
+  <dialog id="open-house" class="open-house" aria-label="Walkthrough of 117 Martingale Fork">
+    <div class="oh-top">
+      <p class="kicker">117 Martingale Fork</p>
+      <a class="ask" href="#estimate">Request a tour</a>
+      <button type="button" class="oh-leave" data-close><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-close"/></svg>Back to 117</button>
+    </div>
+    <div class="oh-scroll" tabindex="0" role="region" aria-label="Scroll to walk through the home">
+      <div class="oh-lane">
+        <div class="oh-stage">
+          <div class="oh-screen">
+            <img class="oh-poster" src="media/walk-poster.jpg" alt="Front entry of 117 Martingale Fork" loading="lazy">
+            <video class="oh-film" muted playsinline preload="none" aria-label="Walkthrough concept film of 117 Martingale Fork" poster="media/walk-poster.jpg"></video>
+            <canvas class="oh-frames" hidden aria-hidden="true"></canvas>
+          </div>
+          <div class="oh-copy">
+            <h2 class="oh-room">Front entry</h2>
+            <p class="oh-help">Scroll to walk through the home</p>
+            <div class="oh-keys">
+              <button type="button" class="room-key" data-room="-1"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-prev"/></svg>Back</button>
+              <button type="button" class="button oh-play" aria-pressed="false"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-play"/></svg><span>Play</span></button>
+              <button type="button" class="room-key" data-room="1">Skip ahead<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-next"/></svg></button>
+            </div>
+            <p class="oh-note">Concept film made with AI from the listing photos. Details can differ from the home. MLS #416443 · Listed by Jason Carrico, The Big Sky Real Estate Co.</p>
+          </div>
+          <div class="oh-bar" aria-hidden="true"><span></span></div>
+        </div>
+      </div>
+    </div>
   </dialog>
   <dialog id="gallery" aria-label="117 Martingale Fork, 52 photographs">
     <div class="gallery-head"><h2>117 Martingale Fork</h2><span aria-live="polite"></span><button type="button" class="circle close" aria-label="Close" data-close><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-close"/></svg></button></div>
