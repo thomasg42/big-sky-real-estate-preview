@@ -27,6 +27,7 @@
   <link rel="stylesheet" href="walk.css">
   <script src="site.js" defer></script>
   <script src="belt.js" defer></script>
+  <script src="homes.js" defer></script>
   <script src="film.js" defer></script>
   <script src="route.js" defer></script>
   <script src="walk.js" defer></script>
@@ -160,45 +161,93 @@
     </nav>
     <section class="room block" id="properties">
       <div class="block-heading">
-        <div><p class="kicker">Big Sky, Montana</p><h2>New to the market</h2></div>
-        <a class="line-link" href="https://bigskyrealestate.com/real-estate/">View all properties<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-arrow"/></svg></a>
+        <div><p class="kicker">Big Sky, Montana</p><h2>Featured properties</h2></div>
+        <div class="row-tools"><a class="line-link" href="https://bigskyrealestate.com/real-estate/">View all properties<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-arrow"/></svg></a><div class="row-arrows" hidden><button class="circle" data-row="-1" aria-label="Previous homes"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-prev"/></svg></button><button class="circle" data-row="1" aria-label="More homes"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-next"/></svg></button></div></div>
       </div>
-      <div class="properties">
-          <article class="property" data-key="hidden">
-            <a href="https://bigskyrealestate.com/properties/1-hidden-trail/">
-              <div class="property-photo"><img loading="lazy" src="media/hidden.jpg" alt="1 Hidden Trail"></div>
-              <div class="property-line">Moonlight Basin<b>$4,800,000</b></div>
-              <h3>1 Hidden Trail</h3><span>4 beds · 4.5 baths · 2,624 sq ft</span>
-            </a>
-            <button class="save" aria-label="Save 1 Hidden Trail" aria-pressed="false"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-heart"/></svg></button>
-          </article>
+      <div class="properties" tabindex="0" role="group" aria-label="Featured properties, slides sideways">
           <article class="property" data-key="martingale-01">
             <a href="#tour">
-              <div class="property-photo"><img loading="lazy" src="media/martingale-31.jpg" alt="117 Martingale Fork"></div>
+              <div class="property-photo"><img loading="lazy" src="media/martingale-31.jpg" alt="117 Martingale Fork"><span class="tags"><b>Exclusive listing</b><b>Ski-in, ski-out</b></span><span class="photo-count">52 photos</span></div>
               <div class="property-line">Spanish Peaks<b>$13,750,000</b></div>
               <h3>117 Martingale Fork</h3><span>6 beds · 7.5 baths · 5,462 sq ft</span>
             </a>
             <div class="card-walk" hidden><button type="button" aria-label="Scroll for walkthrough of 117 Martingale Fork"><span>Scroll for walkthrough</span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-down"/></svg></button></div>
             <button class="save" aria-label="Save 117 Martingale Fork" aria-pressed="false"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-heart"/></svg></button>
           </article>
-          <article class="property" data-key="eagle">
-            <a href="https://bigskyrealestate.com/properties/8-spotted-eagle-road/">
-              <div class="property-photo"><img loading="lazy" src="media/eagle.jpg" alt="8 Spotted Eagle Road"></div>
-              <div class="property-line">Mountain<b>$1,195,000</b></div>
-              <h3>8 Spotted Eagle Road</h3><span>Land · 0.7 acres</span>
+          <article class="property" data-key="martingale236">
+            <a href="https://bigskyrealestate.com/properties/236-martingale-fork-14/">
+              <div class="property-photo fit"><img loading="lazy" src="media/martingale236.jpg" alt="236 Martingale Fork #14"><span class="tags"><b>Exclusive listing</b><b>Ski-in, ski-out</b></span><span class="photo-count">40 photos</span></div>
+              <div class="property-line">Spanish Peaks<b>$12,950,000</b></div>
+              <h3>236 Martingale Fork #14</h3><span>6 beds · 7.5 baths · 5,515 sq ft</span>
             </a>
-            <button class="save" aria-label="Save 8 Spotted Eagle Road" aria-pressed="false"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-heart"/></svg></button>
+            <button class="save" aria-label="Save 236 Martingale Fork #14" aria-pressed="false"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-heart"/></svg></button>
+          </article>
+          <article class="property" data-key="mountainvalley">
+            <a href="https://bigskyrealestate.com/properties/329-mountain-valley-trail/">
+              <div class="property-photo fit"><img loading="lazy" src="media/mountainvalley.jpg" alt="329 Mountain Valley Trail"><span class="tags"><b>Exclusive listing</b><b>Ski-in, ski-out</b></span><span class="photo-count">15 photos</span></div>
+              <div class="property-line">Spanish Peaks<b>$18,900,000</b></div>
+              <h3>329 Mountain Valley Trail</h3><span>5 beds · 6.5 baths · 9,382 sq ft</span>
+            </a>
+            <button class="save" aria-label="Save 329 Mountain Valley Trail" aria-pressed="false"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-heart"/></svg></button>
+          </article>
+          <article class="property" data-key="outlook">
+            <a href="https://bigskyrealestate.com/properties/538-outlook-trail/">
+              <div class="property-photo fit"><img loading="lazy" src="media/outlook.jpg" alt="538 Outlook Trail"><span class="tags"><b>Exclusive listing</b></span><span class="photo-count">83 photos</span></div>
+              <div class="property-line">Spanish Peaks<b>$5,925,000</b></div>
+              <h3>538 Outlook Trail</h3><span>5 beds · 5 baths · 4,210 sq ft</span>
+            </a>
+            <button class="save" aria-label="Save 538 Outlook Trail" aria-pressed="false"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-heart"/></svg></button>
+          </article>
+          <article class="property" data-key="hidden">
+            <a href="https://bigskyrealestate.com/properties/1-hidden-trail/">
+              <div class="property-photo"><img loading="lazy" src="media/hidden.jpg" alt="1 Hidden Trail"><span class="tags"><b>Exclusive listing</b><b>Ski-in, ski-out</b></span><span class="photo-count">37 photos</span></div>
+              <div class="property-line">Moonlight Basin<b>$4,800,000</b></div>
+              <h3>1 Hidden Trail</h3><span>4 beds · 4.5 baths · 2,624 sq ft</span>
+            </a>
+            <button class="save" aria-label="Save 1 Hidden Trail" aria-pressed="false"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-heart"/></svg></button>
+          </article>
+          <article class="property" data-key="privatehome5">
+            <a href="https://bigskyrealestate.com/properties/5-oneonly-private-home/">
+              <div class="property-photo fit"><img loading="lazy" src="media/privatehome5.jpg" alt="#5 One&amp;Only Private Home"><span class="tags"><b>Exclusive listing</b></span><span class="photo-count">23 photos</span></div>
+              <div class="property-line">Moonlight Basin<b>$13,650,000</b></div>
+              <h3>#5 One&amp;Only Private Home</h3><span>6 beds · 6 baths · 4,754 sq ft</span>
+            </a>
+            <button class="save" aria-label="Save #5 One&amp;Only Private Home" aria-pressed="false"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-heart"/></svg></button>
+          </article>
+          <article class="property" data-key="eagleview">
+            <a href="https://bigskyrealestate.com/properties/755-eagle-view-trail/">
+              <div class="property-photo fit"><img loading="lazy" src="media/eagleview.jpg" alt="755 Eagle View Trail"><span class="tags"><b>Exclusive listing</b><b>Ski-in, ski-out</b></span><span class="photo-count">88 photos</span></div>
+              <div class="property-line">Spanish Peaks<b>$9,999,000</b></div>
+              <h3>755 Eagle View Trail</h3><span>4 beds · 4.5 baths · 4,624 sq ft</span>
+            </a>
+            <button class="save" aria-label="Save 755 Eagle View Trail" aria-pressed="false"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-heart"/></svg></button>
           </article>
           <article class="property" data-key="settlement">
             <a href="https://bigskyrealestate.com/properties/882-settlement-drive-a/">
-              <div class="property-photo"><img loading="lazy" src="media/settlement.jpg" alt="882 Settlement Trail #16A"></div>
+              <div class="property-photo"><img loading="lazy" src="media/settlement.jpg" alt="882 Settlement Trail #16A"><span class="tags"><b>Exclusive listing</b><b>Ski-in, ski-out</b></span><span class="photo-count">19 photos</span></div>
               <div class="property-line">Spanish Peaks<b>$12,500,000</b></div>
               <h3>882 Settlement Trail #16A</h3><span>5 beds · 5.5 baths · 4,973 sq ft</span>
             </a>
             <button class="save" aria-label="Save 882 Settlement Trail #16A" aria-pressed="false"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-heart"/></svg></button>
           </article>
+          <article class="property" data-key="bigpine">
+            <a href="https://bigskyrealestate.com/properties/650-big-pine-drive/">
+              <div class="property-photo fit-mid"><img loading="lazy" src="media/bigpine.jpg" alt="650 Big Pine Drive"><span class="tags"><b>Exclusive listing</b></span><span class="photo-count">21 photos</span></div>
+              <div class="property-line">Meadow<b>$2,285,000</b></div>
+              <h3>650 Big Pine Drive</h3><span>4 beds · 3.5 baths · 2,557 sq ft</span>
+            </a>
+            <button class="save" aria-label="Save 650 Big Pine Drive" aria-pressed="false"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-heart"/></svg></button>
+          </article>
+          <article class="property" data-key="eagle">
+            <a href="https://bigskyrealestate.com/properties/8-spotted-eagle-road/">
+              <div class="property-photo"><img loading="lazy" src="media/eagle.jpg" alt="8 Spotted Eagle Road"><span class="tags"><b>Exclusive listing</b></span><span class="photo-count">32 photos</span></div>
+              <div class="property-line">Mountain<b>$1,195,000</b></div>
+              <h3>8 Spotted Eagle Road</h3><span>Land · 0.7 acres</span>
+            </a>
+            <button class="save" aria-label="Save 8 Spotted Eagle Road" aria-pressed="false"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-heart"/></svg></button>
+          </article>
       </div>
-      <p class="credit">Listing details from The Big Sky Real Estate Co. and Big Sky Country MLS · December 28, 2026</p>
+      <p class="credit">Exclusive listings of The Big Sky Real Estate Co. Details from its website and Big Sky Country MLS, December 28, 2026. Deemed reliable but not guaranteed.</p>
     </section>
     <section class="room feature" id="inn" aria-label="Inside The Inn Residences" hidden>
       <div class="feature-stage">
@@ -224,23 +273,24 @@
         <a class="line-link" href="https://bigskyrealestate.com/developments/">View all developments<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-arrow"/></svg></a>
       </div>
       <div class="developments">
-          <a class="development" href="https://bigskyrealestate.com/development/oneonly-moonlight-basin/">
+          <a class="development" href="https://bigskyrealestate.com/development/one-and-only-homes/">
             <div class="scene deep" data-scene="oneonly"><div class="camera"><img class="original" src="media/oneonly.jpg" alt="" loading="lazy"></div></div>
-            <span>One&amp;Only Moonlight Basin</span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-arrow"/></svg>
+            <span>One&amp;Only Moonlight Basin<small>15 properties available</small></span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-arrow"/></svg>
           </a>
           <a class="development" href="https://bigskyrealestate.com/development/the-inn-residences-at-montage-big-sky/">
             <div class="scene deep" data-scene="inn"><div class="camera"><img class="original" src="media/inn.jpg" alt="" loading="lazy"></div></div>
-            <span>The Inn Residences</span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-arrow"/></svg>
+            <span>The Inn Residences<small>15 properties available</small></span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-arrow"/></svg>
           </a>
           <a class="development" href="https://bigskyrealestate.com/development/moonlight-west/">
             <div class="scene deep" data-scene="west"><div class="camera"><img class="original" src="media/west.jpg" alt="" loading="lazy"></div></div>
-            <span>Moonlight West</span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-arrow"/></svg>
+            <span>Moonlight West<small>10 properties available</small></span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-arrow"/></svg>
           </a>
           <a class="development" href="https://bigskyrealestate.com/development/powdercrest/">
             <div class="scene deep" data-scene="powdercrest"><div class="camera"><img class="original" src="media/powdercrest.jpg" alt="" loading="lazy"></div></div>
-            <span>Powdercrest</span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-arrow"/></svg>
+            <span>Powdercrest<small>3 properties available</small></span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-arrow"/></svg>
           </a>
       </div>
+      <p class="credit">Availability as shown on bigskyrealestate.com, December 28, 2026.</p>
     </section>
     <section class="room office" id="brokerage">
       <div class="office-view"><div class="scene deep pop" data-scene="brokerage"><div class="camera"><img class="original" src="media/brokerage.jpg" alt="The brokerage on Town Center Avenue" loading="lazy"></div></div></div>
@@ -249,6 +299,15 @@
         <h2>Sales &amp; marketing <em>in Big Sky</em></h2>
         <p>Meet the team at 25 Town Center Avenue.</p>
         <div class="actions"><a class="line-link" href="https://bigskyrealestate.com/our-brokerage/">Meet the team<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-arrow"/></svg></a><a class="line-link" href="https://bigskyrealestate.com/list-with-us/">List with us<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-arrow"/></svg></a></div>
+      </div>
+      <div class="numbers">
+        <ul>
+          <li><strong>$6.3B+</strong><span>in sales since 2016</span></li>
+          <li><strong>$830M</strong><span>total sales volume in 2025</span></li>
+          <li><strong>53%+</strong><span>of Big Sky's 2025 sales volume</span></li>
+          <li><strong>#1</strong><span>top producer in Big Sky</span></li>
+        </ul>
+        <p class="credit">Figures published by The Big Sky Real Estate Co. on <a href="https://bigskyrealestate.com/">bigskyrealestate.com</a>, December 28, 2026.</p>
       </div>
     </section>
     <section id="tour" class="room block">
