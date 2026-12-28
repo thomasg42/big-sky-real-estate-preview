@@ -405,7 +405,7 @@ function renderSaved() {
     const item = document.createElement('article');
     const link = document.createElement('a');
     link.setAttribute('href',find('a',card).getAttribute('href'));
-    link.append(find('h3',card).cloneNode(true),find('b',card).cloneNode(true));
+    link.append(find('h3',card).cloneNode(true),find('.property-line b',card).cloneNode(true));
     const remove = document.createElement('button');
     remove.setAttribute('aria-label','Remove ' + name);
     remove.append(find('.close svg',favorites).cloneNode(true));

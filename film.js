@@ -326,7 +326,7 @@
     label(); kick();
   }
   enter.addEventListener('click', open);
-  // The same walkthrough, straight from the listing card in New to the market.
+  // The same walkthrough, straight from the listing card in Featured properties.
   const card = find('.card-walk'), cardKey = card && find('button', card);
   function cardWords() {
     if (!card) return;

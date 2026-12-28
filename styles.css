@@ -129,18 +129,34 @@ em{display:block;font-weight:500}
 .search-bar .button:hover,#filters .button:hover,#keyword .button:hover,#estimate .button:hover{background:#355055}
 .search-link[aria-disabled=true]{opacity:.65;cursor:help}
 .mobile-filters{display:none}
-.motion :is(.property,.tour-picture){translate:0 calc((1 - var(--arrive,1)) * 24px);scale:calc(.969 + var(--arrive,1) * .031)}
+.motion .property>*{translate:calc((1 - var(--arrive,1)) * 70px) 0}
+.motion .tour-picture{translate:0 calc((1 - var(--arrive,1)) * 24px);scale:calc(.969 + var(--arrive,1) * .031)}
 .block{padding:max(var(--air),calc(var(--h) + 18px)) var(--edge) var(--air)}
 .block-heading,.actions,.footer-row,.property-line,.gallery-head,.gallery-meta,.dialog-head,.filter-actions,.menu-tools{display:flex;align-items:center;justify-content:space-between;gap:20px}
 .block-heading{margin-bottom:clamp(30px,3.2vw,62px);align-items:end}
 .block .kicker,.office .kicker{color:var(--brass)}
-.properties,.developments,.fields,.menu-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
-.properties{grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
-.property{position:relative;min-width:0}
+.developments,.fields,.menu-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+/* The homes sit in one row that slides sideways and runs to both edges of the screen. */
+.properties{--gap:20px;--show:4;display:flex;gap:var(--gap);margin-inline:calc(var(--edge) * -1);padding:8px var(--edge) 12px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x proximity;scroll-padding-inline:var(--edge);scrollbar-width:none}
+@media(max-width:1180px){.properties{--show:3}}
+.properties::-webkit-scrollbar{display:none}
+.properties:focus-visible{outline-offset:-4px}
+.property{container-type:inline-size;position:relative;flex:0 0 calc((100% - var(--gap) * (var(--show) - 1)) / var(--show));min-width:0;scroll-snap-align:start}
+.row-tools{display:flex;align-items:center;gap:26px}
+.row-arrows{display:flex;gap:10px}
+.row-arrows[hidden]{display:none}
+.row-arrows .circle:disabled{opacity:.35;pointer-events:none}
+/* Tags and the photo count sit on the photo, clear of the heart and of the MLS mark at the lower left. */
+.tags{position:absolute;left:10px;top:10px;right:66px;display:flex;flex-wrap:wrap;gap:6px}
+.tags b,.photo-count{padding:5px 9px;border-radius:4px;background:#10191ce0;color:#fff;font-size:13px;font-weight:450;line-height:1.2;white-space:nowrap}
+.photo-count{position:absolute;right:10px;bottom:10px}
+@container (max-width:262px){.property:has(.card-walk:not([hidden])) .photo-count{display:none}}
 .property a{display:block}
 .property-photo,.photo-strip button,.feature,.development,.end,.tour-picture{position:relative;overflow:hidden}
 .property-photo{aspect-ratio:3/2;background:#172325}
 .property-photo img,.tour-picture img,.photo-strip img{height:100%;object-fit:contain}
+.property-photo.fit img{object-fit:cover;object-position:left bottom}
+.property-photo.fit-mid img{object-fit:cover}
 .property-photo img,.photo-strip img{transition:filter .3s}
 .property:hover img,.photo-strip button:hover img{filter:brightness(1.15)}
 .save{position:absolute;right:10px;top:10px;border-radius:50%;background:#10191cc4}
@@ -173,10 +189,19 @@ em{display:block;font-weight:500}
 .development:after{background:linear-gradient(0deg,#071315da,transparent 67%)}
 .development span,.development>.icon{position:relative;z-index:1}
 .development span{font:500 clamp(30px,3vw,62px)/.98 var(--serif);letter-spacing:-.035em}
+.development small{display:block;margin-top:11px;font:400 16px/1.3 Jost,sans-serif;letter-spacing:0;color:#e6ecea}
 .development>.icon{width:27px;height:27px;margin-bottom:6px}
 .office{display:grid;grid-template-columns:1.55fr 1fr;background:var(--pine);align-items:center;overflow:clip;padding-top:clamp(70px,9vw,170px)}
 .office-text{padding:0 var(--edge) var(--air) 5vw;align-self:center}
 .office-text h2{font-size:clamp(44px,4.75vw,91px)}
+/* The brokerage's published numbers. */
+.numbers{grid-column:1/-1;padding:0 var(--edge) clamp(52px,5.4vw,104px)}
+.numbers ul{display:grid;grid-template-columns:repeat(4,1fr);margin:0;padding:clamp(30px,3.2vw,60px) 0 0;list-style:none;border-top:1px solid var(--line)}
+.numbers li{padding-right:20px}
+.numbers li+li{padding-left:clamp(18px,2.4vw,44px);border-left:1px solid var(--line)}
+.numbers strong{display:block;color:var(--brass);font-size:clamp(44px,4.9vw,94px);font-weight:300;line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums lining-nums;white-space:nowrap}
+.numbers li span{display:block;text-wrap:balance;margin-top:14px;color:#dbe3e1;font-size:17px;line-height:1.4}
+.numbers .credit a{text-decoration:underline;text-underline-offset:3px}
 .actions{justify-content:start;flex-wrap:wrap;gap:15px 34px}
 .tour-layout{display:grid;grid-template-columns:1.38fr 1fr;grid-template-rows:auto auto;column-gap:5.8vw}
 .tour-picture{grid-area:1/1/3/2;align-self:center;background:#121d20}
@@ -281,7 +306,7 @@ dialog::backdrop{background:#031016bd}
   .mast nav{display:none}
   .search-bar .segments,.search-bar .reset{display:none}
   .mobile-filters{display:flex;flex:1;gap:14px;justify-content:start;padding:0 18px;min-height:52px;font-size:17px}
-  .properties{grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 20px}
+  .properties{--show:2}
   .property-line{flex-direction:row;gap:4px}
   .hero-controls{bottom:calc(var(--pad-bottom) + 155px)}
   .hero-copy{top:40%}
@@ -362,7 +387,6 @@ dialog::backdrop{background:#031016bd}
   .thumbnails img{height:48px}
 }
 @media(max-width:580px) {
-  .properties{grid-template-columns:1fr;gap:32px}
   .tour-picture .gallery-button{position:static;width:100%;border-width:1px 0 0;border-radius:0;font-size:15px}
   .tour-picture .icon{width:17px}
   .stats{justify-content:space-between;gap:4px;font-size:15px}
@@ -607,3 +631,14 @@ html:not(.motion) :is(.oh-poster,.oh-keys,.oh-bar,.oh-copy){display:none}
   .footer-row{gap:4px 20px}
   .footer-row small{padding:10px 0}
 }
+/* Featured homes and the numbers on tablets and phones. */
+@media(max-width:1020px){.numbers ul{grid-template-columns:1fr 1fr;row-gap:34px}.numbers li:nth-child(odd){padding-left:0;border-left:0}}
+@media(max-width:760px){
+  .properties{--gap:14px;scroll-snap-type:x mandatory}
+  .property{flex-basis:80vw}
+  .row-tools{width:100%;justify-content:space-between}
+  .development small{font-size:15px;margin-top:8px}
+  .numbers strong{font-size:clamp(40px,12.4vw,64px)}
+  .numbers li span{margin-top:9px;font-size:15px}
+}
+@media(orientation:landscape) and (max-height:500px){.properties{--show:3}.property{flex-basis:calc((100% - var(--gap) * 2) / 3)}}
