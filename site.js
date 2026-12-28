@@ -119,7 +119,7 @@ schedule();
 
 // Source-only photo review and high-resolution depth layers share one focal point.
 const focalPoints = {exterior:66, golf:28, ski:71, basin:61, turnkey:41, contact:49, brokerage:56};
-const shapes = {montage:2.21, golf:1.5, basin:1.5, turnkey:1.5, brokerage:1.5, counter:1.68,
+const shapes = {montage:2.21, river:1.5, golf:1.5, basin:1.5, turnkey:1.5, brokerage:1.5, counter:1.68,
   oneonly:2.12, inn:1.89, contact:2.25};
 function prepareScene(scene) {
   const name = scene.dataset.scene;
@@ -127,21 +127,35 @@ function prepareScene(scene) {
   const camera = find('.camera', scene);
   if (!master || camera.dataset.loading || scene.closest('.hero')) return;
   camera.dataset.loading = 'true';
+  const tile = scene.closest('.tile');
   const planes = ['back','middle','front'].map((role, index) => {
     const img = new Image();
     img.alt = '';
     img.className = role;
     img.decoding = 'async';
-    img.srcset = media + name + '-' + index + '-sm.webp 1280w, ' + media + name + '-' + index + '.webp ' + master.width + 'w';
-    img.sizes = master.compact ? '(max-width:720px) 96vw, 46vw' : '100vw';
-    img.src = media + name + '-' + index + '.webp';
+    const file = media + name + '-' + index;
+    // Belt tiles are small and there are many of them, so they use lighter copies of the same planes.
+    img.srcset = tile ? file + '-xs.webp 800w, ' + file + '-sm.webp 1280w' : file + '-sm.webp 1280w, ' + file + '.webp ' + master.width + 'w';
+    img.sizes = tile ? '(max-width:760px) 62vw, 27vw' : master.compact ? '(max-width:720px) 96vw, 46vw' : '100vw';
+    img.src = file + (tile ? '-xs.webp' : '.webp');
+    img.draggable = false;
     return img;
   });
   Promise.all(planes.map(img => img.decode())).then(() => {
     planes[0].alt = find('img', camera).alt;
     if (name === 'exterior') planes[2].dataset.depthSubject = '';
     camera.style.setProperty('--ratio', master.width / master.height);
-    camera.replaceChildren(...planes);
+    if (scene.classList.contains('deep')) camera.classList.add('layered');
+    if (scene.classList.contains('pop')) {
+      // The sky stays in the picture frame. The building and trees sit in a second scene that may rise above it.
+      const above = scene.cloneNode(false);
+      const lens = camera.cloneNode(false);
+      above.classList.add('over');
+      lens.append(planes[1], planes[2]);
+      above.append(lens);
+      scene.after(above);
+      camera.replaceChildren(planes[0]);
+    } else camera.replaceChildren(...planes);
   }).catch(() => { camera.dataset.loading = ''; });
 }
 
@@ -164,7 +178,7 @@ hero.addEventListener('pointerleave', () => {
   hero.style.removeProperty('--px');
   hero.style.removeProperty('--py');
 });
-for (const item of all('.lifestyles,.property,.tour-picture')) {
+for (const item of all('.property,.tour-picture')) {
   engine.add({
     read(height) {
       const top = item.getBoundingClientRect().top;
@@ -173,6 +187,7 @@ for (const item of all('.lifestyles,.property,.tour-picture')) {
     write(value) { item.style.setProperty('--arrive',value); }
   });
 }
+const belt = find('.belt');
 const observer = new IntersectionObserver(entries => {
   for (const entry of entries) {
     if (!entry.isIntersecting) continue;
@@ -185,17 +200,38 @@ for (const scene of all('.scene')) {
   const name = scene.dataset.scene;
   scene.style.setProperty('--anchor', (focalPoints[name] || 50) + '%');
   scene.style.setProperty('--ratio', shapes[name] || 16/9);
-  observer.observe(scene);
-  if (scene.closest('.hero,.feature')) continue;
+  if (!scene.closest('.tile')) observer.observe(scene); // belt.js loads its own pictures
+  if (scene.closest('.hero,.feature,.tile')) continue;
+  const mover = scene.classList.contains('pop') ? scene.parentElement : scene;
   engine.add({
     read(height) {
       const box = scene.getBoundingClientRect();
-      if (box.bottom < 0 || box.top > height) return null;
+      if (box.bottom < -height * .5 || box.top > height * 1.5) return null;
       return SE.band(height - box.top, 0, height + box.height);
     },
-    write(value) { scene.style.setProperty('--depth', value); }
+    write(value) { mover.style.setProperty('--depth', value.toFixed(4)); }
   });
 }
+// The header shows which part of the page is on screen.
+const places = all('.mast nav a[href^="#"]').map(link => [link, find(link.hash)]);
+const whereabouts = new IntersectionObserver(entries => {
+  for (const entry of entries) {
+    const link = places.find(([, section]) => section === entry.target)[0];
+    if (entry.isIntersecting) link.setAttribute('aria-current', 'true');
+    else link.removeAttribute('aria-current');
+  }
+}, {rootMargin:'-45% 0px -54% 0px'});
+places.forEach(([, section]) => whereabouts.observe(section));
+
+// Full-screen views sit above the page, so the phone bar moves into them and back out again.
+const phoneBar = find('.phone-bar');
+const barHome = phoneBar.nextSibling;
+new MutationObserver(() => {
+  const full = find('#gallery[open],#open-house[open]');
+  if (full && phoneBar.parentElement !== full) full.append(phoneBar);
+  else if (!full && phoneBar.parentElement !== document.body) document.body.insertBefore(phoneBar, barHome);
+}).observe(document.body, {subtree:true, attributes:true, attributeFilter:['open']});
+
 engine.pinned('#top', '.hero-stage', progress => {
   hero.style.setProperty('--depth', progress);
   hero.style.setProperty('--disappear', SE.ease(SE.band(progress, .05, .79)));
