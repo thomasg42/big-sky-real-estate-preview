@@ -121,6 +121,13 @@ schedule();
 const focalPoints = {exterior:66, golf:28, ski:71, basin:61, turnkey:41, contact:49, brokerage:56};
 const shapes = {montage:2.21, river:1.5, golf:1.5, basin:1.5, turnkey:1.5, brokerage:1.5, counter:1.68,
   oneonly:2.12, inn:1.89, contact:2.25};
+// Phones get lighter copies made by build/phone.py. Full-height photos are cut to the strip a phone shows, at ratio .83.
+const phones = matchMedia('(max-width:560px) and (max-aspect-ratio:7/10) and (prefers-reduced-motion:no-preference)');
+const wide = ['contact'];
+function frameShape(scene) {
+  const cut = phones.matches && find('source[srcset*="-tall"]', scene);
+  scene.style.setProperty('--ratio', cut ? .83 : shapes[scene.dataset.scene] || 16/9);
+}
 function prepareScene(scene) {
   const name = scene.dataset.scene;
   const master = window.plates[name];
@@ -137,7 +144,10 @@ function prepareScene(scene) {
     // Belt tiles are small and there are many of them, so they use lighter copies of the same planes.
     img.srcset = tile ? file + '-xs.webp 800w, ' + file + '-sm.webp 1280w' : file + '-sm.webp 1280w, ' + file + '.webp ' + master.width + 'w';
     img.sizes = tile ? '(max-width:760px) 62vw, 27vw' : master.compact ? '(max-width:720px) 96vw, 46vw' : '100vw';
-    img.src = file + (tile ? '-xs.webp' : '.webp');
+    if (phones.matches && !tile) {
+      img.removeAttribute('srcset');
+      img.src = wide.includes(name) ? 'phone/' + name + '-' + index + '.webp' : file + '-sm.webp';
+    } else img.src = file + (tile ? '-xs.webp' : '.webp');
     img.draggable = false;
     return img;
   });
@@ -199,7 +209,7 @@ const observer = new IntersectionObserver(entries => {
 for (const scene of all('.scene')) {
   const name = scene.dataset.scene;
   scene.style.setProperty('--anchor', (focalPoints[name] || 50) + '%');
-  scene.style.setProperty('--ratio', shapes[name] || 16/9);
+  frameShape(scene);
   if (!scene.closest('.tile')) observer.observe(scene); // belt.js loads its own pictures
   if (scene.closest('.hero,.feature,.tile')) continue;
   const mover = scene.classList.contains('pop') ? scene.parentElement : scene;
@@ -212,6 +222,7 @@ for (const scene of all('.scene')) {
     write(value) { mover.style.setProperty('--depth', value.toFixed(4)); }
   });
 }
+phones.addEventListener('change', () => all('.scene').forEach(frameShape));
 // The header shows which part of the page is on screen.
 const places = all('.mast nav a[href^="#"]').map(link => [link, find(link.hash)]);
 const whereabouts = new IntersectionObserver(entries => {
