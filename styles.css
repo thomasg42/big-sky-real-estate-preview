@@ -1,3 +1,6 @@
+/* Page speed (Thomas, 2026-12-29): stand-in fonts cut to the same size, so words do not move when the real font arrives. */
+@font-face{font-family:"Estate Fallback";src:local("Georgia"),local("Liberation Serif"),local("Noto Serif");font-weight:500;font-style:normal;size-adjust:88.8%;ascent-override:103.5%;descent-override:32.6%;line-gap-override:0%}
+@font-face{font-family:"Jost Fallback";src:local("Arial"),local("Liberation Sans"),local("Roboto");font-weight:100 900;font-style:normal;size-adjust:95.9%;ascent-override:111.6%;descent-override:39.6%;line-gap-override:0%}
 @font-face{font-family:Estate;src:url(fonts/cormorant-garamond-latin-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
 @font-face{font-family:Estate;src:url(fonts/cormorant-garamond-latin-500-italic.woff2) format("woff2");font-weight:500;font-style:italic;font-display:swap}
 @font-face{font-family:Jost;src:url(fonts/jost-latin-var.woff2) format("woff2");font-weight:100 900;font-display:swap}
@@ -10,10 +13,10 @@
   --edge:clamp(26px,6.2vw,148px);
   --h:88px;
   --bar:0px;
-  --serif:Estate,"Times New Roman",serif;
+  --serif:Estate,"Estate Fallback","Times New Roman",serif;
   --air:clamp(66px,8vw,138px);
   color-scheme:dark;
-  font:400 16px/1.45 Jost,Arial,sans-serif;
+  font:400 16px/1.45 Jost,"Jost Fallback",Arial,sans-serif;
   color:var(--light);
   background:var(--deep);
   scroll-padding-block:calc(var(--h) + 12px) calc(var(--bar) + 12px);
@@ -38,7 +41,7 @@ em{display:block;font-weight:500}
 .symbols{position:absolute}
 .skip{position:fixed;top:-120px;left:8px;z-index:15;padding:1rem;background:#102024}
 .skip:focus{top:8px}
-.kicker{font:500 12px/1.4 Jost,sans-serif;text-transform:uppercase;letter-spacing:.21em;display:flex;align-items:center;gap:15px;margin-bottom:20px}
+.kicker{font:500 12px/1.4 Jost,"Jost Fallback",sans-serif;text-transform:uppercase;letter-spacing:.21em;display:flex;align-items:center;gap:15px;margin-bottom:20px}
 .kicker:before{content:"";width:44px;height:1px;background:var(--brass);flex:none}
 .line-link{display:inline-flex;align-items:center;gap:20px;min-height:48px;border-bottom:1px solid currentColor;font-size:16px;line-height:1.2;letter-spacing:.01em;white-space:nowrap}
 .line-link .icon,.development>.icon{transition:transform .3s}
@@ -190,7 +193,7 @@ em{display:block;font-weight:500}
 .development:after{background:linear-gradient(0deg,#071315da,transparent 67%)}
 .development span,.development>.icon{position:relative;z-index:1}
 .development span{font:500 clamp(30px,3vw,62px)/.98 var(--serif);letter-spacing:-.035em}
-.development small{display:block;margin-top:11px;font:400 16px/1.3 Jost,sans-serif;letter-spacing:0;color:#e6ecea}
+.development small{display:block;margin-top:11px;font:400 16px/1.3 Jost,"Jost Fallback",sans-serif;letter-spacing:0;color:#e6ecea}
 .development>.icon{width:27px;height:27px;margin-bottom:6px}
 .office{display:grid;grid-template-columns:1.55fr 1fr;background:var(--pine);align-items:center;overflow:clip;padding-top:clamp(70px,9vw,170px)}
 .office-text{padding:0 var(--edge) var(--air) 5vw;align-self:center}
@@ -255,7 +258,7 @@ dialog::backdrop{background:#031016bd}
 #filters{width:min(800px,95vw);padding-bottom:0}
 .filter-options{display:grid;gap:22px}
 .filter-options fieldset{padding:0;border:0;margin:0;min-width:0;scroll-margin-block:112px}
-.filter-options legend{font:500 18px Jost,sans-serif;margin-bottom:10px}
+.filter-options legend{font:500 18px Jost,"Jost Fallback",sans-serif;margin-bottom:10px}
 .choices{display:flex;gap:7px;flex-wrap:wrap}
 .choices label{position:relative;cursor:pointer}
 .choices input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;margin:0}
@@ -643,3 +646,10 @@ html:not(.motion) :is(.oh-poster,.oh-keys,.oh-bar,.oh-copy){display:none}
   .numbers li span{margin-top:9px;font-size:15px}
 }
 @media(orientation:landscape) and (max-height:500px){.properties{--show:3}.property{flex-basis:calc((100% - var(--gap) * 2) / 3)}}
+
+/* Page speed (Thomas, 2026-12-29): the opening photo has its final shape before any script runs, matching focalPoints and shapes in site.js. */
+.scene[data-scene="exterior"]{--anchor:66%}
+@media (max-width:560px) and (max-aspect-ratio:7/10) and (prefers-reduced-motion:no-preference){.hero .scene[data-scene="exterior"]{--ratio:.83}}
+.camera .first,.camera .first img{position:absolute;inset:0;width:100%;height:100%}
+.motion .camera .first img{transform:scale(calc(1 + var(--depth,0) * .09))}
+@media not all and (max-width:560px) and (max-aspect-ratio:7/10) and (prefers-reduced-motion:no-preference){.camera .first{display:none}}
