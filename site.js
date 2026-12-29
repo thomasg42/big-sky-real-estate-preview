@@ -126,25 +126,20 @@ const shapes = {montage:2.21, river:1.5, golf:1.5, basin:1.5, turnkey:1.5, broke
 const phones = matchMedia('(max-width:560px) and (max-aspect-ratio:7/10) and (prefers-reduced-motion:no-preference)');
 const wide = ['contact'];
 function frameShape(scene) {
-  const cut = phones.matches && find('source[srcset*="-tall"], source[data-srcset*="-tall"], source[data-full]', scene);
+  const cut = phones.matches && find('source[srcset*="-tall"], source[data-srcset*="-tall"], source[srcset*="exterior-first"]', scene);
   scene.style.setProperty('--ratio', cut ? .83 : shapes[scene.dataset.scene] || 16/9);
 }
-// The phone hero opens on a light copy. The full copy loads after it and swaps in once ready, so nothing competes.
-const sharper = find('.hero source[data-full]');
+// The first hero picture loads alone. Everything else in the hero starts once the page has loaded.
 function fillSlides() { // the hidden hero slides wait their turn too
   for (const s of all('.hero source[data-srcset]')) { s.srcset = s.dataset.srcset; s.removeAttribute('data-srcset'); }
   for (const i of all('.hero img[data-src]')) { i.src = i.dataset.src; i.removeAttribute('data-src'); }
 }
-function sharpen() {
+function loadRest() {
   fillSlides();
   for (const v of all('video[data-poster]')) v.poster = v.dataset.poster;
-  if (!sharper || !phones.matches) return;
-  const full = new Image();
-  full.src = sharper.dataset.full;
-  full.decode().then(() => { sharper.srcset = sharper.dataset.full; }, () => {});
 }
-if (document.readyState === 'complete') setTimeout(sharpen, 300);
-else addEventListener('load', () => setTimeout(sharpen, 300));
+if (document.readyState === 'complete') setTimeout(loadRest, 300);
+else addEventListener('load', () => setTimeout(loadRest, 300));
 function prepareScene(scene) {
   const name = scene.dataset.scene;
   const master = window.plates[name];
