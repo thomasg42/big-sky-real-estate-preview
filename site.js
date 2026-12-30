@@ -124,6 +124,8 @@ const shapes = {montage:2.21, river:1.5, golf:1.5, basin:1.5, turnkey:1.5, broke
   oneonly:2.12, inn:1.89, contact:2.25};
 // Phones get lighter copies made by build/phone.py. Full-height photos are cut to the strip a phone shows, at ratio .83.
 const phones = matchMedia('(max-width:560px) and (max-aspect-ratio:7/10) and (prefers-reduced-motion:no-preference)');
+// Phones held sideways, phones with Reduce Motion on, and tablets: never the 2560 px desktop layers.
+const small = matchMedia('(max-width:1024px), (pointer:coarse) and (max-width:1400px)');
 const wide = ['contact'];
 function frameShape(scene) {
   const cut = phones.matches && find('source[srcset*="-tall"], source[data-srcset*="-tall"], source[srcset*="exterior-first"]', scene);
@@ -156,9 +158,9 @@ function prepareScene(scene) {
     // Belt tiles are small and there are many of them, so they use lighter copies of the same planes.
     img.srcset = tile ? file + '-xs.webp 800w, ' + file + '-sm.webp 1280w' : file + '-sm.webp 1280w, ' + file + '.webp ' + master.width + 'w';
     img.sizes = tile ? '(max-width:760px) 62vw, 27vw' : master.compact ? '(max-width:720px) 96vw, 46vw' : '100vw';
-    if (phones.matches && !tile) {
+    if ((phones.matches || small.matches) && !tile) {
       img.removeAttribute('srcset');
-      img.src = wide.includes(name) ? 'phone/' + name + '-' + index + '.webp' : file + '-sm.webp';
+      img.src = phones.matches && wide.includes(name) ? 'phone/' + name + '-' + index + '.webp' : file + '-sm.webp';
     } else img.src = file + (tile ? '-xs.webp' : '.webp');
     img.draggable = false;
     return img;
